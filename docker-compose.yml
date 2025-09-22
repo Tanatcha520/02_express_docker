@@ -30,9 +30,6 @@ services:
       UPLOAD_LIMIT: 256M
     ports:
       - "${PHPMYADMIN_PORT:-8080}:80"
-    depends_on:
-      mysql:
-        condition: service_healthy
     networks:
       - attractions_network
 
@@ -47,16 +44,12 @@ services:
       # Use service name + default port for in-network DB access
       DB_HOST: mysql
       DB_PORT: 3306
-      # Reuse the same DB creds you set for MySQL
       DB_NAME: ${MYSQL_DATABASE}
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       TZ: Asia/Bangkok
     ports:
-      - "${APP_PORT:-3000}:${PORT:-3000}"
-    depends_on:
-      mysql:
-        condition: service_healthy
+      - "${APP_PORT:-5000}:${PORT:-5000}"
     networks:
       - attractions_network
 
